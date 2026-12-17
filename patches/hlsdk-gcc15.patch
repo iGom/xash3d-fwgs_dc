@@ -1,0 +1,25 @@
+diff --git a/cl_dll/Makefile b/cl_dll/Makefile
+index dd00849..5882c66 100644
+--- a/cl_dll/Makefile
++++ b/cl_dll/Makefile
+@@ -52,4 +52,4 @@ OBJS = \
+ 	../game_shared/vcs_info.o \
+ 	link_helper.o 
+ 	
+-include ${KOS_PORTS}/scripts/lib.mk
+\ No newline at end of file
++include ${KOS_PORTS}/lib.mk
+\ No newline at end of file
+diff --git a/dlls/Makefile b/dlls/Makefile
+index 3621a79..ed2403a 100644
+--- a/dlls/Makefile
++++ b/dlls/Makefile
+@@ -108,4 +108,6 @@ OBJS = agrunt.o \
+ 	../pm_shared/pm_math.o ../pm_shared/pm_shared.o \
+ 	link_helper.o 
+ 	
+-include ${KOS_PORTS}/scripts/lib.mk
+\ No newline at end of file
++include ${KOS_PORTS}/lib.mk
++# GCC 15+ compatibility for shared C sources.
++../pm_shared/pm_debug.o ../pm_shared/pm_math.o ../pm_shared/pm_shared.o: KOS_CFLAGS += -std=gnu17
