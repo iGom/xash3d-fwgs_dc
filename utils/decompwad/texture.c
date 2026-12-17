@@ -17,7 +17,7 @@ without written permission from Valve LLC.
 #include <string.h>
 #include <stdint.h>
 #include "bitmap.h"
-typedef uint8_t byte;
+#include "decompile.h"
 
 
 void decomp_writebmp (FILE *bmp, byte *data, int width, int height, byte *palette)

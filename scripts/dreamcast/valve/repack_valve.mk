@@ -61,6 +61,15 @@ copy_extra:
 
 	@if [ -d "$(BUILD_DIR)/gfx" ]; then cp -r $(BUILD_DIR)/gfx/* $(REPACKED_DIR)/valve/gfx; fi
 
+	# Copy MainUI fonts from Xash-Extras
+	@if [ -d "$(CURDIR)/3rdparty/extras/xash-extras/gfx/fonts" ]; then \
+		mkdir -p "$(REPACKED_DIR)/valve/gfx/fonts"; \
+		cp -a "$(CURDIR)/3rdparty/extras/xash-extras/gfx/fonts/." \
+			"$(REPACKED_DIR)/valve/gfx/fonts/"; \
+	else \
+		echo "Warning: Xash-Extras fonts not found"; \
+	fi
+
 	# Copy individual files from BUILD_DIR
 	@for file in autoexec.cfg config.cfg creditsfont_cp1251.fnt dcjoy.cfg font2_cp1252.fnt game.ico \
 		gameinfo.txt modem.cfg opengl.cfg video.cfg x360joy.cfg; do \

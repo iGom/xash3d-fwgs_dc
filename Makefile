@@ -10,7 +10,7 @@ include engine.mk
 # Module paths and lib names
 FILESYSTEM_DIR = filesystem
 REF_DIR = ref/pvr
-MAINUI_DIR = ../mainui_cpp
+MAINUI_DIR = build/mainui_dc
 CL_DLL_DIR = ../hlsdk-portable_dc/cl_dll
 SV_DLL_DIR = ../hlsdk-portable_dc/dlls
 UTILS_DIR = utils
@@ -18,8 +18,8 @@ UTILS_DIR = utils
 MAINUI_LIB = $(MAINUI_DIR)/libmenu.a
 FILESYSTEM_LIB = $(FILESYSTEM_DIR)/libfilesystem_stdio.a
 REF_LIB = $(REF_DIR)/libref_pvr.a
-CL_DLL_LIB = $(CL_DLL_DIR)/libcl_dll.a
-SV_DLL_LIB = $(SV_DLL_DIR)/libhl.a
+CL_DLL_LIB = ../hlsdk-portable_dc/libcl_dll.a
+SV_DLL_LIB = ../hlsdk-portable_dc/libhl.a
 
 OBJS =  $(XASH_CLIENT_OBJS) $(XASH_OBJS) $(XASH_SERVER_OBJS) $(XASH_PLATFORM_OBJS)
 
@@ -118,12 +118,12 @@ ds_iso: engine 1ST_READ_DS.BIN
 	mkisofs -V XashDC -G build/IP.BIN -r -J -l -o ../xash.iso ../xash3d-hl_repack 
 cdi: engine  
 	@echo "Creating CDI image..."
-	mkdcdisc -e xash -D ../xash3d-hl_repack -p build/IP.BIN -N -o ../Xash3D_HL.cdi
+	mkdcdisc -e xash -D ../xash3d-hl_repack -p build/IP.BIN -N -o ../CDI/Xash3D_HL.cdi
 
 	
 emu: cdi
 	@echo "Running flycast"
-	../flycast-x86_64.AppImage ../Xash3D_HL.cdi
+	../flycast-x86_64.AppImage ../CDI/Xash3D_HL.cdi
 # Main target that runs all steps in order
 all: engine cdi ds_iso
 

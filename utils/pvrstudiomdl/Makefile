@@ -2,8 +2,8 @@
 
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -O2 -DNDEBUG -Dstricmp=strcasecmp -Dstrcmpi=strcasecmp -Dstrnicmp=strncasecmp
-DEBUG_CFLAGS = -Wall -g -O0 -D_DEBUG -Dstricmp=strcasecmp -Dstrcmpi=strcasecmp -Dstrnicmp=strncasecmp
+CFLAGS = -std=gnu17 -Wall -O2 -DNDEBUG -Dstricmp=strcasecmp -Dstrcmpi=strcasecmp -Dstrnicmp=strncasecmp
+DEBUG_CFLAGS = -std=gnu17 -Wall -g -O0 -D_DEBUG -Dstricmp=strcasecmp -Dstrcmpi=strcasecmp -Dstrnicmp=strncasecmp
 INCLUDES = -Iutils/common
 
 # Detect MinGW for .exe extension

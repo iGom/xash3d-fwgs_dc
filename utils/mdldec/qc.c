@@ -549,7 +549,8 @@ static void WriteSequenceInfo( FILE *fp )
 			GetMotionTypeString( seqdesc->blendtype[0], motion_types, sizeof( motion_types ), false );
 
 			fprintf( fp, "\tblend %s %.0f %.0f\n",
-			    motion_types, seqdesc->blendstart[0], seqdesc->blendend[0] );
+			    seqdesc->blendtype[0] == 0 ? "NONE" : motion_types,
+                seqdesc->blendstart[0], seqdesc->blendend[0] );
 
 			if( !seqdesc->blendtype[0] )
 				LogPrintf( "WARNING: Something wrong with blending type for sequence: %s", seqdesc->label );

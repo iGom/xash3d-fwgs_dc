@@ -15,7 +15,7 @@ endif
 
 MYFLAGS=-Wall -Wextra -Wno-unused-parameter -Wno-sign-compare -Ilibavutil -I. -DCONFIG_MEMORY_POISONING=0 -DHAVE_FAST_UNALIGNED=0
 MYCPPFLAGS=$(MYFLAGS)
-MYCFLAGS=$(MYFLAGS) -Wno-pointer-sign
+MYCFLAGS=-std=gnu17 $(MYFLAGS) -Wno-pointer-sign
 
 
 .PHONY: all clean

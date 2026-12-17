@@ -31,6 +31,7 @@ without written permission from Valve LLC.
 #include <ctype.h>
 #include <stdarg.h>
 
+#include "decompile.h"
 #include "activity.h"
 #include "activitymap.h"
 
@@ -213,7 +214,7 @@ bool makepath (const char *path)
 
     while (*c)
     {
-        if (isslash (c))
+        if (c != path && isslash (c))
         {
             slash = *c;
             *c = '\0';

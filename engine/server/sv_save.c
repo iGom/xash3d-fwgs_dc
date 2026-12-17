@@ -2463,9 +2463,9 @@ static void LoadAdjacentEnts( const char *pOldLevel, const char *pLandmarkName )
 }
 
 #if XASH_DREAMCAST
-extern cvar_t dc_softreboot;
-extern cvar_t dc_softreboot_threshold_kb;
-extern cvar_t dc_softreboot_minexec_kb;
+extern convar_t dc_softreboot;
+extern convar_t dc_softreboot_threshold_kb;
+extern convar_t dc_softreboot_minexec_kb;
 
 static qboolean SoftReboot_LoadVfsFileToReserved( const char *path, uint32_t *out_addr, uint32_t *out_len )
 {

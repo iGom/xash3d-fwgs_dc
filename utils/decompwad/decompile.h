@@ -87,6 +87,7 @@ void *memalloc (size_t nmemb, size_t size);
 FILE *mdl_open (const char *filename, int *identifier, int *version, int safe);
 void mdl_read (FILE *stream, void *dst, size_t size);
 void mdl_seek (FILE *stream, long off, int whence);
+void info_mdl (const char *mdlname, const char *args);
 char* mdl_getmotionflag (int type);
 char *mdl_getactname (int type);
 

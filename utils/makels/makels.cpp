@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -33,7 +34,8 @@ int nMaxFiles = 0;
 int string_comparator(const void *string1, const void *string2) {
 	char *s1 = *(char **)string1;
 	char *s2 = *(char **)string2;
-	return strcmp(s1, s2);
+	int cmp = strcasecmp(s1, s2);
+	return cmp ? cmp : strcmp(s1, s2);
 }
 
 void PrintUsage(char *pname) {
@@ -52,10 +54,11 @@ int main(int argc, char **argv) {
 	struct dirent *entry;
 	DIR *dp;
 	int fWrite;
+	int nWritten = 0;
 
 	printf("makels Copyright (c) 1998 Valve L.L.C., %s\n", __DATE__);
 
-	if (argc != 4 || argv[1][0] == '/') {
+	if (argc != 4) {
 		PrintUsage(argv[0]);
 		exit(1);
 	}
@@ -114,7 +117,12 @@ int main(int argc, char **argv) {
 				strncpy(szShort, entry->d_name, PATH_MAX - 1);
 				szShort[PATH_MAX - 1] = '\0';
 				
-				for (char *p = szShort; *p; ++p) *p = toupper(*p);
+				for (char *p = szShort; *p; ++p)
+                    *p = toupper((unsigned char)*p);
+
+                const char *ext = strrchr(szShort, '.');
+                if (!ext || strcmp(ext, ".PVR") != 0)
+                    continue;
 
 				if ((szShort[1] == '_') && ((szShort[0] == 'N') || (szShort[0] == 'F'))) {
 					printf("Skipping %s.\n", entry->d_name);
@@ -128,7 +136,7 @@ int main(int argc, char **argv) {
 							exit(EXIT_FAILURE);
 						}
 					}
-					ppszFiles[nFiles++] = strdup(szShort);
+					ppszFiles[nFiles++] = strdup(entry->d_name);
 				}
 			}
 		}
@@ -164,8 +172,10 @@ int main(int argc, char **argv) {
 				exit(EXIT_FAILURE);
 			}
 
-			p = strchr(ppszFiles[i], '.');
-			if (p) *p = '\0';
+			p = strrchr(ppszFiles[i], '.');
+            if (p) *p = '\0';
+            for (char *q = ppszFiles[i]; *q; ++q)
+                *q = toupper((unsigned char)*q);
 
 			if (snprintf(szBuf, sizeof(szBuf), "%s  miptex -1 -1 -1 -1\n\n", ppszFiles[i]) >= sizeof(szBuf)) {
 				printf("Warning: Buffer overflow prevented for %s\n", ppszFiles[i]);
@@ -180,11 +190,19 @@ int main(int argc, char **argv) {
 				exit(EXIT_FAILURE);
 			}
 
+			++nWritten;
 			free(ppszFiles[i]);
 		}
 	}
 
-	printf("Processed %d files specified by %s\n", nFiles, argv[1]);
+	if (nWritten == 0) {
+        fprintf(stderr, "No PVR textures written for %s\n", argv[1]);
+        fclose(hScriptFile);
+        remove(pszScriptName);
+        return EXIT_FAILURE;
+    }
+
+    printf("Processed %d files specified by %s\n", nWritten, argv[1]);
 
 	fclose(hScriptFile);
 	free(pszdir);

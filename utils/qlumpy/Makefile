@@ -1,7 +1,7 @@
 # Makefile for qlumpy under POSIX using GCC
 
 CC = gcc
-CFLAGS = -Wall -Wextra -O2 -I../pvrstudiomdl/utils/common
+CFLAGS = -std=gnu17 -Wall -Wextra -O2 -I../pvrstudiomdl/utils/common
 LDFLAGS =
 
 SRC = \

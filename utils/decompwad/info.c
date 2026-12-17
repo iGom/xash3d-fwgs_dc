@@ -16,6 +16,7 @@ without written permission from Valve LLC.
 
 #include "wadlib.h"
 #include "bspfile.h"
+#include <string.h>
 
 void info_mdl (const char *mdlname, const char *args)
 {

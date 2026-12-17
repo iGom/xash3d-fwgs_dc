@@ -14,6 +14,10 @@ without written permission from Valve LLC.
 ===========================================================================
 */
 #include "decompile.h"
+#include <string.h>
+#ifndef _WIN32
+#include <strings.h>
+#endif
 
 void decomp_wad (
     const char *wadname,

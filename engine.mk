@@ -59,6 +59,7 @@ XASH_OBJS = \
 	engine/common/hpak.o\
 	engine/common/identification.o \
 	engine/common/imagelib/img_main.o \
+	engine/common/imagelib/img_bmp.o \
 	engine/common/imagelib/img_quant.o \
 	engine/common/imagelib/img_utils.o \
 	engine/common/imagelib/img_wad.o \

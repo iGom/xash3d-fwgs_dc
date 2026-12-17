@@ -1,7 +1,7 @@
 # Makefile for decompwad
 
 CC = gcc
-CFLAGS = -Wall -Wno-discarded-qualifiers -g -m32
+CFLAGS = -std=gnu17 -Wall -Wno-discarded-qualifiers -g -m32
 LDFLAGS = -m32
 
 

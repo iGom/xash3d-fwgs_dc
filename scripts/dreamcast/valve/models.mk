@@ -20,32 +20,32 @@ PVRTEX = utils/pvrtex/pvrtex
 endif
 
 # Find all MDL files (excluding sequence group files ending with numbers and texture variants)
-MDL_FILES = $(shell find $(MODELS_SRC_DIR) -name "*.mdl" 2>/dev/null | grep -v '[0-9][0-9]\.mdl$$' | \
-	grep -v 'agruntt\.mdl$$' | grep -v 'apachet\.mdl$$' | grep -v 'barnaclet\.mdl$$' | \
-	grep -v 'barneyt\.mdl$$' | grep -v 'big_momt\.mdl$$' | grep -v 'bullsquidt\.mdl$$' | \
-	grep -v 'controllert\.mdl$$' | grep -v 'fungust\.mdl$$' | grep -v 'fungus.*t\.mdl$$' | \
-	grep -v 'gargt\.mdl$$' | grep -v 'gmant\.mdl$$' | grep -v 'hairt\.mdl$$' | grep -v 'hassassint\.mdl$$' | grep -v 'headcrabt\.mdl$$' | \
-	grep -v 'hgruntt\.mdl$$' | grep -v 'houndeyet\.mdl$$' | grep -v 'ickyt\.mdl$$' | \
-	grep -v 'islavet\.mdl$$' | grep -v 'lightt\.mdl$$' | grep -v 'miniturrett\.mdl$$' | \
-	grep -v 'ospreyt\.mdl$$' | grep -v 'playert\.mdl$$' | grep -v 'renginet\.mdl$$' | \
-	grep -v 'scientistt\.mdl$$' | grep -v 'sentryt\.mdl$$' | grep -v 'tentacle2t\.mdl$$' | \
-	grep -v 'treet\.mdl$$' | grep -v 'turrett\.mdl$$' | grep -v 'uplant1t\.mdl$$' | \
-	grep -v 'uplant2t\.mdl$$' | grep -v 'uplant3t\.mdl$$' | grep -v 'w_9mmart\.mdl$$' | grep -v 'w_9mmarclipt\.mdl$$' | \
-	grep -v 'w_9mmclipt\.mdl$$' | grep -v 'w_9mmhandgunt\.mdl$$' | grep -v 'w_357ammoboxt\.mdl$$' | \
-	grep -v 'w_357ammot\.mdl$$' | grep -v 'w_357t\.mdl$$' | grep -v 'w_adrenalinet\.mdl$$' | \
-	grep -v 'w_antidotet\.mdl$$' | grep -v 'w_argrenadet\.mdl$$' | grep -v 'w_batteryt\.mdl$$' | \
-	grep -v 'w_chainammot\.mdl$$' | grep -v 'w_crossbowt\.mdl$$' | grep -v 'w_crowbart\.mdl$$' | \
-	grep -v 'w_egont\.mdl$$' | grep -v 'w_flaret\.mdl$$' | grep -v 'w_gaussammot\.mdl$$' | \
-	grep -v 'w_gausst\.mdl$$' | grep -v 'w_grenadet\.mdl$$' | grep -v 'w_hgunt\.mdl$$' | \
-	grep -v 'w_isotopeboxt\.mdl$$' | grep -v 'w_longjumpt\.mdl$$' | grep -v 'w_medkitt\.mdl$$' | \
-	grep -v 'w_oxygent\.mdl$$' | grep -v 'w_radt\.mdl$$' | grep -v 'w_rpgammot\.mdl$$' | \
-	grep -v 'w_rpgt\.mdl$$' | grep -v 'w_satchelt\.mdl$$' | grep -v 'w_securityt\.mdl$$' | \
-	grep -v 'w_shotboxt\.mdl$$' | grep -v 'w_shotgunt\.mdl$$' | grep -v 'w_shotshellt\.mdl$$' | \
-	grep -v 'w_silencert\.mdl$$' | grep -v 'w_sqknestt\.mdl$$' | grep -v 'w_squeakt\.mdl$$' | \
-	grep -v 'w_suitt\.mdl$$' | grep -v 'zombiet\.mdl$$' | grep -v 'doctor\.mdl$$')
+MDL_FILES = $(shell find $(MODELS_SRC_DIR) -name "*.mdl" 2>/dev/null | grep -vi '[0-9][0-9]\.mdl$$' | \
+	grep -vi 'agruntt\.mdl$$' | grep -vi 'apachet\.mdl$$' | grep -vi 'barnaclet\.mdl$$' | \
+	grep -vi 'barneyt\.mdl$$' | grep -vi 'big_momt\.mdl$$' | grep -vi 'bullsquidt\.mdl$$' | \
+	grep -vi 'controllert\.mdl$$' | grep -vi 'fungust\.mdl$$' | grep -vi 'fungus.*t\.mdl$$' | \
+	grep -vi 'gargt\.mdl$$' | grep -vi 'gmant\.mdl$$' | grep -vi 'hairt\.mdl$$' | grep -vi 'hassassint\.mdl$$' | grep -vi 'headcrabt\.mdl$$' | \
+	grep -vi 'hgruntt\.mdl$$' | grep -vi 'houndeyet\.mdl$$' | grep -vi 'ickyt\.mdl$$' | \
+	grep -vi 'islavet\.mdl$$' | grep -vi 'lightt\.mdl$$' | grep -vi 'miniturrett\.mdl$$' | \
+	grep -vi 'ospreyt\.mdl$$' | grep -vi 'playert\.mdl$$' | grep -vi 'renginet\.mdl$$' | \
+	grep -vi 'scientistt\.mdl$$' | grep -vi 'sentryt\.mdl$$' | grep -vi 'tentacle2t\.mdl$$' | \
+	grep -vi 'treet\.mdl$$' | grep -vi 'turrett\.mdl$$' | grep -vi 'uplant1t\.mdl$$' | \
+	grep -vi 'uplant2t\.mdl$$' | grep -vi 'uplant3t\.mdl$$' | grep -vi 'w_9mmart\.mdl$$' | grep -vi 'w_9mmarclipt\.mdl$$' | \
+	grep -vi 'w_9mmclipt\.mdl$$' | grep -vi 'w_9mmhandgunt\.mdl$$' | grep -vi 'w_357ammoboxt\.mdl$$' | \
+	grep -vi 'w_357ammot\.mdl$$' | grep -vi 'w_357t\.mdl$$' | grep -vi 'w_adrenalinet\.mdl$$' | \
+	grep -vi 'w_antidotet\.mdl$$' | grep -vi 'w_argrenadet\.mdl$$' | grep -vi 'w_batteryt\.mdl$$' | \
+	grep -vi 'w_chainammot\.mdl$$' | grep -vi 'w_crossbowt\.mdl$$' | grep -vi 'w_crowbart\.mdl$$' | \
+	grep -vi 'w_egont\.mdl$$' | grep -vi 'w_flaret\.mdl$$' | grep -vi 'w_gaussammot\.mdl$$' | \
+	grep -vi 'w_gausst\.mdl$$' | grep -vi 'w_grenadet\.mdl$$' | grep -vi 'w_hgunt\.mdl$$' | \
+	grep -vi 'w_isotopeboxt\.mdl$$' | grep -vi 'w_longjumpt\.mdl$$' | grep -vi 'w_medkitt\.mdl$$' | \
+	grep -vi 'w_oxygent\.mdl$$' | grep -vi 'w_radt\.mdl$$' | grep -vi 'w_rpgammot\.mdl$$' | \
+	grep -vi 'w_rpgt\.mdl$$' | grep -vi 'w_satchelt\.mdl$$' | grep -vi 'w_securityt\.mdl$$' | \
+	grep -vi 'w_shotboxt\.mdl$$' | grep -vi 'w_shotgunt\.mdl$$' | grep -vi 'w_shotshellt\.mdl$$' | \
+	grep -vi 'w_silencert\.mdl$$' | grep -vi 'w_sqknestt\.mdl$$' | grep -vi 'w_squeakt\.mdl$$' | \
+	grep -vi 'w_suitt\.mdl$$' | grep -vi 'zombiet\.mdl$$' | grep -vi 'doctor\.mdl$$')
 
 # Generate relative paths for temp directory processing
-TEMP_QC_FILES = $(patsubst $(MODELS_SRC_DIR)/%.mdl,$(TEMP_DIR)/%.qc,$(MDL_FILES))
+TEMP_QC_FILES = $(patsubst $(MODELS_SRC_DIR)/%.mdl,$(TEMP_DIR)/%.done,$(MDL_FILES))
 FINAL_MDL_FILES = $(patsubst $(MODELS_SRC_DIR)/%.mdl,$(MODELS_DST_DIR)/%.mdl,$(MDL_FILES))
 
 models-all: models-dirs models-copy-models models-decompile-models models-repack-models
@@ -62,7 +62,7 @@ models-copy-models:
 
 models-decompile-models: $(TEMP_QC_FILES)
 
-$(TEMP_DIR)/%.qc: $(MODELS_SRC_DIR)/%.mdl | models-build-tools models-dirs models-copy-models
+$(TEMP_DIR)/%.done: $(MODELS_SRC_DIR)/%.mdl | models-build-tools models-dirs models-copy-models
 	@echo "Decompiling $< to $@"
 	@mkdir -p $(dir $@)
 	@model_base="$$(basename "$<" .mdl)"; \
@@ -71,8 +71,11 @@ $(TEMP_DIR)/%.qc: $(MODELS_SRC_DIR)/%.mdl | models-build-tools models-dirs model
 	mkdir -p "$$target_dir"; \
 	cp "$<" "$$target_dir/"; \
 	texture_file="$$model_dir/$${model_base}T.mdl"; \
+	if [ ! -f "$$texture_file" ]; then \
+		texture_file="$$(find "$$model_dir" -maxdepth 1 -type f -iname "$${model_base}T.mdl" -print -quit)"; \
+	fi; \
 	if [ -f "$$texture_file" ]; then \
-		cp "$$texture_file" "$$target_dir/"; \
+		cp "$$texture_file" "$$target_dir/$${model_base}T.mdl"; \
 	fi; \
 	for seq_file in "$$model_dir/$${model_base}"[0-9][0-9].mdl; do \
 		if [ -f "$$seq_file" ]; then \
@@ -158,7 +161,7 @@ models-convert-textures:
 models-compile-models:
 	@echo "Compiling models with pvrstudiomdl..."
 	@if [ -d "$(TEMP_DIR)" ]; then \
-		find $(TEMP_DIR) -name "*.mdl" -delete; \
+		if [ "$(RESUME_MODELS)" != "1" ]; then find $(TEMP_DIR) \( -name "*.mdl" -o -name "*.qc.compiled" \) -delete || exit 1; fi; \
 		find $(TEMP_DIR) -name "*.qc" -type f > /tmp/qc_files.txt; \
 		qc_count=$$(wc -l < /tmp/qc_files.txt); \
 		echo "Found $$qc_count QC files to process"; \
@@ -168,13 +171,19 @@ models-compile-models:
 			if [ -f "$$qc" ]; then \
 				processed=$$((processed + 1)); \
 				echo "Processing $$processed/$$qc_count: $$qc..."; \
+                if [ -f "$$qc.compiled" ] && [ -s "$${qc%.qc}.mdl" ]; then \
+                    echo "Skipping completed $$qc"; \
+                    continue; \
+                fi; \
 				qc_dir="$$(dirname "$$qc")"; \
 				if ! ( \
 					cd "$$qc_dir" && \
 					echo "Compiling model with pvrstudiomdl..." && \
 					qc_name="$$(basename "$$qc" .qc)" && \
 					MDLDEC_ACT_PATH="$(abspath utils/mdldec)" "$(abspath $(PVRSTUDIOMDL))" "$$(basename "$$qc")" "$$qc_name" && \
-					echo "Successfully compiled $$(basename "$$qc")" \
+					test -s "$$qc_name.mdl" && \
+                    touch "$$qc_name.qc.compiled" && \
+                    echo "Successfully compiled $$(basename "$$qc")" \
 				); then \
 					echo "Failed to process $$qc - stopping build"; \
 					failed=1; \

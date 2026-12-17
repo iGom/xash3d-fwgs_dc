@@ -2760,7 +2760,8 @@ int Cmd_Sequence( )
 		else if (strnicmp("blend", token, 5 ) == 0)
 		{
 			GetToken( false );
-			sequence[numseq].blendtype[0] = lookupControl( token );
+			sequence[numseq].blendtype[0] =
+                stricmp(token, "NONE") == 0 ? 0 : lookupControl(token);
 			GetToken( false );
 			sequence[numseq].blendstart[0] = atof( token );
 			GetToken( false );

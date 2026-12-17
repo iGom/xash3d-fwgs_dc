@@ -2084,7 +2084,7 @@ void NET_Init( void )
 		Con_DPrintf( S_ERROR "network initialization failed.\n" );
 		return;
 	}
-#elif XASH_DREAMCAST
+#elif XASH_DREAMCAST && defined(XASH_DC_ENABLE_ONLINE)
 	if (!net_default_dev)
 	{
 		if(!modem_init())
@@ -2122,8 +2122,14 @@ void NET_Init( void )
 #ifdef CAN_ASYNC_NS_RESOLVE
 	NET_InitializeCriticalSections();
 #endif
+	#if XASH_DREAMCAST && !defined(XASH_DC_ENABLE_ONLINE)
+	net.allow_ip = false;
+	net.allow_ip6 = false;
+	Con_Printf("NET_Init: Offline mode (loopback only)\n");
+#else
 	net.allow_ip = !Sys_CheckParm( "-noip" );
 	net.allow_ip6 = !Sys_CheckParm( "-noip6" );
+#endif
 
 	// specify custom host port
 	if( Sys_GetParmFromCmdLine( "-port", cmd ) && Q_isdigit( cmd ))

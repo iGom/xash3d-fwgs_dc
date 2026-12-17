@@ -16,6 +16,8 @@
 
 #ifdef WIN32
 #include <direct.h>
+#else
+#include <unistd.h>
 #endif
 
 #ifdef NeXT
@@ -288,7 +290,13 @@ void Q_getwd (char *out)
    _getcwd (out, 256);
    strcat (out, "\\");
 #else
-   getwd (out);
+   if (!getcwd(out, 255))
+   {
+      Error("getcwd: %s", strerror(errno));
+      return;
+   }
+   if (out[strlen(out) - 1] != '/')
+      strcat(out, "/");
 #endif
 }
 

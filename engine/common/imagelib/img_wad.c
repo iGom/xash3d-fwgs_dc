@@ -158,15 +158,19 @@ qboolean Image_LoadMDL( const char *name, const byte *buffer, fs_offset_t filesi
     int         flags;
     uint32_t    format;
 
+    fin = (byte *)g_mdltexdata;
+    g_mdltexdata = NULL;
+
+    if (!fin || !buffer || filesize < sizeof(*pin))
+        return false;
+
     pin = (mstudiotexture_t *)buffer;
     flags = pin->flags;
 
     image.width = pin->width;
     image.height = pin->height;
     pixels = image.width * image.height;
-    fin = (byte *)g_mdltexdata;
-    ASSERT(fin);
-    g_mdltexdata = NULL;
+
 
     if (!Image_ValidSize(name))
         return false;

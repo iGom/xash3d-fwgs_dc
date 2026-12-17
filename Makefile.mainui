@@ -1,0 +1,50 @@
+SRC := 3rdparty/mainui
+BUILD := build/mainui_dc
+
+CXX := kos-c++
+AR := sh-elf-gcc-ar
+
+SOURCES := $(wildcard $(SRC)/*.cpp \
+    $(SRC)/miniutl/*.cpp \
+    $(SRC)/font/*.cpp \
+    $(SRC)/controls/*.cpp \
+    $(SRC)/menus/*.cpp \
+    $(SRC)/menus/dynamic/*.cpp \
+    $(SRC)/model/*.cpp)
+
+OBJS := $(patsubst $(SRC)/%.cpp,$(BUILD)/%.o,$(SOURCES)) \
+    $(BUILD)/link_helper.o
+
+CXXFLAGS := -std=gnu++11 -Os \
+    -fno-rtti -fpermissive -fno-lto \
+    -ffunction-sections -fdata-sections \
+    -D_KOS_ -D_SH4_ -DgpGlobals=mainui_gpGlobals -DXASH_LOW_MEMORY=2 -D_format=FORMAT_CHECK \
+    -DSTDINT_H='<cstdint>' \
+    -DMAINUI_USE_CUSTOM_FONT_RENDER \
+    -DMAINUI_USE_STB
+
+INCLUDES := -I$(SRC) \
+    -I$(SRC)/miniutl \
+    -I$(SRC)/font \
+    -I$(SRC)/controls \
+    -I$(SRC)/menus \
+    -I$(SRC)/model \
+    -Icommon -Iengine -Ipublic -Ipm_shared -I$(SRC)/sdk_includes/common \
+    -I$(SRC)/sdk_includes/engine \
+    -I$(SRC)/sdk_includes/public \
+    -I$(SRC)/sdk_includes/pm_shared
+
+all: $(BUILD)/libmenu.a
+
+$(BUILD)/libmenu.a: $(OBJS)
+	rm -f $@
+	$(AR) rcs $@ $(OBJS)
+
+$(BUILD)/%.o: $(SRC)/%.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+
+$(BUILD)/link_helper.o: $(BUILD)/link_helper.cpp
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+
+.PHONY: all

@@ -21,7 +21,7 @@ wad-all: wad-decomp-wads wad-convert-bmps wad-makels wad-qlumpy
 wad-decomp-wads: $(WAD_FILES)
 	@echo "Decompil WAD files..."
 	@mkdir -p $(WAD_TEMP_DIR)
-	@set -x; for wad in $^; do \
+	@set -ex; for wad in $^; do \
 		echo "Copying $$wad to $(WAD_TEMP_DIR)"; \
 		cp $$wad $(WAD_TEMP_DIR); \
 		echo "Running decompwad on $$(basename -- $$wad)"; \
@@ -54,7 +54,7 @@ wad-convert-bmps:
 
 wad-makels: $(WAD_FILES)
 	@echo "Generating ls scripts for WAD files..."
-	@set -x; for wad in $^; do \
+	@set -ex; for wad in $^; do \
 		wadname="$$(basename -- $$wad .wad)"; \
 		scriptname="$${wadname%%.*}.ls"; \
 		sourcedir="$(WAD_TEMP_DIR)/$$wadname"; \
@@ -73,11 +73,11 @@ wad-makels: $(WAD_FILES)
 
 wad-qlumpy:
 	@echo "Building WADs with qlumpy..."
-	@set -x; for wad in $(WAD_FILES); do \
+	@set -ex; for wad in $(WAD_FILES); do \
 		wadname="$$(basename -- $$wad .wad)"; \
 		scriptname="$${wadname%%.*}.ls"; \
 		if [ -f "$(WAD_TEMP_DIR)/$$scriptname" ]; then \
-			if [ "$$wadname" = "liquids" ]; then \
+			if [ "$$wadname" = "liquids" ] && [ "$$scriptname" != "liquids.ls" ]; then \
 				echo "Renaming $$scriptname to liquids.ls"; \
 				mv $(WAD_TEMP_DIR)/$$scriptname $(WAD_TEMP_DIR)/liquids.ls; \
 				scriptname="liquids.ls"; \
